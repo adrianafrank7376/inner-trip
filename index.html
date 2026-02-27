@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inner Trip - Transforma tu Bienestar Interior</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .service-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9ff 100%);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 20px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128c7e;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-left: 4px solid #667eea;
+        }
+        
+        .lang-switch {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .lang-switch:hover {
+            transform: scale(1.1);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        [data-translate] {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/14805497079?text=Hola!%20Me%20gustaría%20agendar%20una%20sesión%20de%20Inner%20Trip" 
+       class="whatsapp-float" 
+       target="_blank"
+       title="Contáctanos por WhatsApp / Contact us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <h1 class="text-3xl font-bold gradient-text" data-translate="brand">Inner Trip</h1>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-purple-600 transition" data-translate="nav.home">Inicio</a>
+                    <a href="#servicios" class="text-gray-700 hover:text-purple-600 transition" data-translate="nav.services">Servicios</a>
+                    <a href="#pandorastar" class="text-gray-700 hover:text-purple-600 transition" data-translate="nav.pandora">PandoraStar</a>
+                    <a href="#sobre-mi" class="text-gray-700 hover:text-purple-600 transition" data-translate="nav.about">Sobre Mí</a>
+                    <a href="#testimonios" class="text-gray-700 hover:text-purple-600 transition" data-translate="nav.testimonials">Testimonios</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-purple-600 transition" data-translate="nav.contact">Contacto</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleLanguage()" class="lang-switch bg-purple-100 text-purple-700 px-4 py-2 rounded-full font-semibold">
+                        <i class="fas fa-language mr-2"></i>
+                        <span id="lang-text">EN</span>
+                    </button>
+                    <a href="https://wa.me/14805497079" class="btn-primary text-white px-6 py-3 rounded-full font-semibold hidden md:block" data-translate="nav.cta">
+                        Agendar Sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-gradient pt-32 pb-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white fade-in">
+                    <h2 class="text-5xl md:text-6xl font-bold mb-6 leading-tight" data-translate="hero.title">
+                        Transforma tu Bienestar Interior
+                    </h2>
+                    <p class="text-xl mb-8 text-purple-100" data-translate="hero.subtitle">
+                        Sesiones personalizadas de terapia holística que se adaptan a tu energía, emociones e intenciones. Encuentra claridad, liberación y conexión profunda.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="https://wa.me/14805497079" class="bg-white text-purple-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-purple-50 transition text-center" data-translate="hero.cta1">
+                            <i class="fab fa-whatsapp mr-2"></i>
+                            Agenda tu Sesión
+                        </a>
+                        <a href="#servicios" class="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-purple-600 transition text-center" data-translate="hero.cta2">
+                            Conocer Más
+                        </a>
+                    </div>
+                    <div class="mt-12 grid grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold">500+</div>
+                            <div class="text-purple-200 text-sm" data-translate="hero.stats.sessions">Sesiones</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold">98%</div>
+                            <div class="text-purple-200 text-sm" data-translate="hero.stats.satisfaction">Satisfacción</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold">5★</div>
+                            <div class="text-purple-200 text-sm" data-translate="hero.stats.rating">Rating</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <!-- Hero image space -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-home text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2" data-translate="features.home.title">A Domicilio</h3>
+                    <p class="text-gray-600" data-translate="features.home.desc">Vamos donde tú elijas</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-calendar-check text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2" data-translate="features.flexible.title">Horarios Flexibles</h3>
+                    <p class="text-gray-600" data-translate="features.flexible.desc">Adaptados a tu agenda</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-shield text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2" data-translate="features.personalized.title">100% Personalizado</h3>
+                    <p class="text-gray-600" data-translate="features.personalized.desc">Cada sesión es única</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2" data-translate="features.love.title">Con Amor</h3>
+                    <p class="text-gray-600" data-translate="features.love.desc">Cuidado profesional</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-20 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4" data-translate="services.title">Nuestros Servicios</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto" data-translate="services.subtitle">
+                    Sesiones diseñadas para tu bienestar integral
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card rounded-2xl p-8 card-hover">
+                    <div class="w-20 h-20 gradient-bg rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-spa text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-translate="services.relaxation.title">Terapia de Relajación</h3>
+                    <p class="text-gray-600 mb-6" data-translate="services.relaxation.desc">
+                        Técnicas especializadas para liberar tensiones y encontrar paz interior. Perfecto para el estrés diario.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-purple-600 mr-2"></i>
+                            <span data-translate="services.relaxation.duration">Duración: 60-90 min</span>
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-purple-600 mr-2"></i>
+                            <span data-translate="services.relaxation.location">A domicilio</span>
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-purple-600 mr-2"></i>
+                            <span data-translate="services.relaxation.custom">Personalizada</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/14805497079?text=Hola!%20Me%20interesa%20la%20Terapia%20de%20Relajación" 
+                       class="block text-center btn-primary text-white px-6 py-3 rounded-full font-semibold" data-translate="services.cta">
+                        Agendar Ahora
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card rounded-2xl p-8 card-hover">
+                    <div class="w-20 h-20 gradient-bg rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-brain text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-translate="services.clarity.title">Claridad Mental</h3>
+                    <p class="text-gray-600 mb-6" data-translate="services.clarity.desc">
+                        Encuentra tu camino y toma decisiones con confianza. Sesiones enfocadas en tu crecimiento personal.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-purple-600 mr-2"></i>
+                            <span data-translate="services.clarity.duration">Duración: 75-90 min</span>
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-purple-600 mr-2"></i>
+                            <span data-translate="services.clarity.focus">Enfoque personalizado</span>
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-purple-600 mr-2"></i>
+                            <span data-translate="services.clarity.techniques">Técnicas probadas</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/14805497079?text=Hola!%20Me%20interesa%20la%20sesión%20de%20Claridad%20Mental" 
+                       class="block text-center btn-primary text-white px-6 py-3 rounded-full font-semibold" data-translate="services.cta">
+                        Agendar Ahora
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card rounded-2xl p-8 card-hover">
+                    <div class="w-20 h-20 gradient-bg rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-hands-helping text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-translate="services.healing.title">Sanación Emocional</h3>
+                    <p class="text-gray-600 mb-6" data-translate="services.healing.desc">
+                        Libera bloqueos emocionales y reconecta con tu esencia. Un espacio seguro para tu transformación.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-purple-600 mr-2"></i>
+                            <span data-translate="services.healing.duration">Duración: 90 min</span>
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-purple-600 mr-2"></i>
+                            <span data-translate="services.healing.space">Espacio seguro</span>
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-purple-600 mr-2"></i>
+                            <span data-translate="services.healing.confidential">Confidencial</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/14805497079?text=Hola!%20Me%20interesa%20la%20Sanación%20Emocional" 
+                       class="block text-center btn-primary text-white px-6 py-3 rounded-full font-semibold" data-translate="services.cta">
+                        Agendar Ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PandoraStar Programs Section -->
+    <section id="pandorastar" class="py-20 bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <div class="inline-block bg-yellow-400 text-gray-900 px-6 py-2 rounded-full font-bold mb-6 animate-pulse" data-translate="pandora.exclusive">
+                    🌟 TECNOLOGÍA EXCLUSIVA EN PHOENIX
+                </div>
+                <h2 class="text-4xl md:text-6xl font-bold mb-6" data-translate="pandora.title">Experiencias PandoraStar</h2>
+                <p class="text-xl md:text-2xl text-purple-200 max-w-4xl mx-auto mb-4" data-translate="pandora.subtitle">
+                    Meditación profunda con tecnología de luz científicamente diseñada
+                </p>
+                <p class="text-lg text-purple-300 max-w-3xl mx-auto" data-translate="pandora.unique">
+                    La única terapeuta certificada con PandoraStar en todo Phoenix, Arizona
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Program 1: Third Eye Activation -->
+                <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 card-hover border-2 border-purple-400/30 hover:border-purple-400">
+                    <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-eye text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-translate="pandora.thirdeye.title">Activación del Tercer Ojo</h3>
+                    <p class="text-purple-200 mb-6" data-translate="pandora.thirdeye.desc">
+                        Despierta tu intuición y claridad. Estimula tu glándula pineal para experiencias de consciencia expandida.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.thirdeye.duration">19-30 minutos de experiencia</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.thirdeye.freq">Frecuencias 1.45Hz, 7.83Hz, 33Hz</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.thirdeye.benefit">Visiones profundas y revelaciones</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/14805497079?text=Quiero%20experimentar%20la%20Activación%20del%20Tercer%20Ojo" 
+                       class="block text-center bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-4 rounded-full font-bold hover:scale-105 transition text-lg" data-translate="pandora.cta">
+                        Reservar Ahora
+                    </a>
+                </div>
+
+                <!-- Program 2: Brain Detox -->
+                <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 card-hover border-2 border-blue-400/30 hover:border-blue-400">
+                    <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-brain text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-translate="pandora.braindetox.title">Detox Cerebral</h3>
+                    <p class="text-purple-200 mb-6" data-translate="pandora.braindetox.desc">
+                        Limpieza neural profunda y rejuvenecimiento. Prevención de deterioro cognitivo y Alzheimer.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.braindetox.duration">30-40 minutos de limpieza</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.braindetox.freq">Frecuencias 40Hz Gamma, 2.5Hz</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.braindetox.benefit">Anti-edad y claridad mental</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/14805497079?text=Quiero%20experimentar%20el%20Detox%20Cerebral" 
+                       class="block text-center bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-6 py-4 rounded-full font-bold hover:scale-105 transition text-lg" data-translate="pandora.cta">
+                        Reservar Ahora
+                    </a>
+                </div>
+
+                <!-- Program 3: Astral Projection -->
+                <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 card-hover border-2 border-violet-400/30 hover:border-violet-400">
+                    <div class="w-20 h-20 bg-gradient-to-r from-violet-500 to-purple-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-ghost text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-translate="pandora.astral.title">Proyección Astral</h3>
+                    <p class="text-purple-200 mb-6" data-translate="pandora.astral.desc">
+                        Experiencia fuera del cuerpo. Audio guiado profesional con 92% de éxito comprobado.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.astral.duration">3 horas de práctica profunda</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.astral.success">92% tasa de éxito en talleres</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.astral.audio">Con audio guiado por experto</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/14805497079?text=Quiero%20experimentar%20Proyección%20Astral" 
+                       class="block text-center bg-gradient-to-r from-violet-500 to-purple-500 text-white px-6 py-4 rounded-full font-bold hover:scale-105 transition text-lg" data-translate="pandora.cta">
+                        Reservar Ahora
+                    </a>
+                </div>
+
+                <!-- Program 4: Tesla Flow State -->
+                <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 card-hover border-2 border-yellow-400/30 hover:border-yellow-400">
+                    <div class="w-20 h-20 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bolt text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-translate="pandora.tesla.title">Estado Tesla</h3>
+                    <p class="text-purple-200 mb-6" data-translate="pandora.tesla.desc">
+                        Activa tu genio interior. Flow state y balance mental basado en la ciencia de Tesla.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.tesla.duration">30 minutos de genialidad</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.tesla.freq">Frecuencias 3, 6 y 9 de Tesla</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.tesla.benefit">Balance y claridad extrema</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/14805497079?text=Quiero%20experimentar%20el%20Estado%20Tesla" 
+                       class="block text-center bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-6 py-4 rounded-full font-bold hover:scale-105 transition text-lg" data-translate="pandora.cta">
+                        Reservar Ahora
+                    </a>
+                </div>
+
+                <!-- Program 5: Bliss Experience -->
+                <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 card-hover border-2 border-pink-400/30 hover:border-pink-400">
+                    <div class="w-20 h-20 bg-gradient-to-r from-pink-500 to-rose-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-heart text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-translate="pandora.bliss.title">Experiencia Bliss</h3>
+                    <p class="text-purple-200 mb-6" data-translate="pandora.bliss.desc">
+                        Viaje emocional profundo. Los 9 tonos Solfeggio para sanación y bienestar total.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.bliss.duration">45 minutos de sanación</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.bliss.freq">9 frecuencias Solfeggio</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.bliss.benefit">Liberación emocional profunda</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/14805497079?text=Quiero%20experimentar%20Bliss" 
+                       class="block text-center bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 py-4 rounded-full font-bold hover:scale-105 transition text-lg" data-translate="pandora.cta">
+                        Reservar Ahora
+                    </a>
+                </div>
+
+                <!-- Program 6: Wealth Manifestation -->
+                <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 card-hover border-2 border-emerald-400/30 hover:border-emerald-400">
+                    <div class="w-20 h-20 bg-gradient-to-r from-emerald-500 to-green-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-gem text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-translate="pandora.wealth.title">Manifestación de Abundancia</h3>
+                    <p class="text-purple-200 mb-6" data-translate="pandora.wealth.desc">
+                        Atrae prosperidad y éxito. Hipnosis guiada para mentalidad de abundancia.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.wealth.duration">26 minutos transformadores</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.wealth.audio">Con audio de hipnosis guiada</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm" data-translate="pandora.wealth.benefit">Desbloquea tu potencial</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/14805497079?text=Quiero%20experimentar%20Manifestación%20de%20Abundancia" 
+                       class="block text-center bg-gradient-to-r from-emerald-500 to-green-500 text-white px-6 py-4 rounded-full font-bold hover:scale-105 transition text-lg" data-translate="pandora.cta">
+                        Reservar Ahora
+                    </a>
+                </div>
+            </div>
+
+            <!-- Additional Programs Highlight -->
+            <div class="bg-white/5 backdrop-blur-lg rounded-3xl p-10 border-2 border-purple-400/20">
+                <h3 class="text-3xl md:text-4xl font-bold text-center mb-10" data-translate="pandora.more.title">Más Experiencias Transformadoras</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">😴</div>
+                        <h4 class="font-bold text-lg mb-2" data-translate="pandora.more.insomnia">Insomnio</h4>
+                        <p class="text-sm text-purple-200" data-translate="pandora.more.insomnia.desc">Calidad de sueño profundo</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🧠</div>
+                        <h4 class="font-bold text-lg mb-2" data-translate="pandora.more.memory">Memoria+</h4>
+                        <p class="text-sm text-purple-200" data-translate="pandora.more.memory.desc">Potencia tu memoria</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">💝</div>
+                        <h4 class="font-bold text-lg mb-2" data-translate="pandora.more.love">I Love U</h4>
+                        <p class="text-sm text-purple-200" data-translate="pandora.more.love.desc">Sesión para parejas</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🎯</div>
+                        <h4 class="font-bold text-lg mb-2" data-translate="pandora.more.focus">Focus</h4>
+                        <p class="text-sm text-purple-200" data-translate="pandora.more.focus.desc">Concentración extrema</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">😊</div>
+                        <h4 class="font-bold text-lg mb-2" data-translate="pandora.more.happiness">Felicidad</h4>
+                        <p class="text-sm text-purple-200" data-translate="pandora.more.happiness.desc">Anti-depresión natural</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🧘</div>
+                        <h4 class="font-bold text-lg mb-2" data-translate="pandora.more.deep">Deep 3H</h4>
+                        <p class="text-sm text-purple-200" data-translate="pandora.more.deep.desc">Inmersión total</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🕉️</div>
+                        <h4 class="font-bold text-lg mb-2" data-translate="pandora.more.tibet">Tibet</h4>
+                        <p class="text-sm text-purple-200" data-translate="pandora.more.tibet.desc">Meditación monástica</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🔮</div>
+                        <h4 class="font-bold text-lg mb-2" data-translate="pandora.more.psychic">Psychic</h4>
+                        <p class="text-sm text-purple-200" data-translate="pandora.more.psychic.desc">Intuición elevada</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="https://wa.me/14805497079?text=Quiero%20saber%20más%20sobre%20todos%20los%20programas%20PandoraStar" 
+                       class="inline-block bg-white text-purple-900 px-10 py-5 rounded-full font-bold text-xl hover:bg-purple-100 transition hover:scale-105" data-translate="pandora.more.cta">
+                        📱 Ver Todos los Programas
+                    </a>
+                </div>
+            </div>
+
+            <!-- What is PandoraStar Section -->
+            <div class="mt-16 bg-gradient-to-r from-purple-800/50 to-pink-800/50 backdrop-blur-lg rounded-3xl p-10 border-2 border-purple-400/30">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-3xl md:text-4xl font-bold mb-6" data-translate="pandora.what.title">¿Qué es PandoraStar?</h3>
+                        <p class="text-lg text-purple-100 mb-6" data-translate="pandora.what.desc">
+                            PandoraStar es una máquina de meditación profunda con luz LED que usa frecuencias científicamente probadas para inducir estados alterados de consciencia. Es como una DMT natural sin sustancias.
+                        </p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-yellow-400 mr-3 mt-1 text-xl"></i>
+                                <div>
+                                    <strong class="text-lg" data-translate="pandora.what.safe.title">100% Seguro y Natural</strong>
+                                    <p class="text-purple-200" data-translate="pandora.what.safe.desc">Sin drogas, sin riesgos, solo luz y frecuencias</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-yellow-400 mr-3 mt-1 text-xl"></i>
+                                <div>
+                                    <strong class="text-lg" data-translate="pandora.what.science.title">Respaldado por Ciencia</strong>
+                                    <p class="text-purple-200" data-translate="pandora.what.science.desc">Basado en investigación de ondas cerebrales y neurociencia</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-yellow-400 mr-3 mt-1 text-xl"></i>
+                                <div>
+                                    <strong class="text-lg" data-translate="pandora.what.results.title">Resultados Inmediatos</strong>
+                                    <p class="text-purple-200" data-translate="pandora.what.results.desc">Experiencias profundas desde la primera sesión</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="bg-yellow-400/20 border-2 border-yellow-400 rounded-2xl p-6">
+                            <p class="text-yellow-200 font-bold text-center text-lg" data-translate="pandora.what.unique">
+                                ⚡ SOY LA ÚNICA TERAPEUTA CERTIFICADA CON PANDORASTAR EN TODO PHOENIX ⚡
+                            </p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-gradient-to-br from-purple-600 to-pink-600 rounded-3xl p-8 shadow-2xl">
+                            <div class="text-6xl mb-6">✨</div>
+                            <h4 class="text-2xl font-bold mb-4" data-translate="pandora.benefits.title">Beneficios Comprobados</h4>
+                            <ul class="text-left space-y-3">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-300 mr-3"></i>
+                                    <span data-translate="pandora.benefits.stress">Reducción de estrés y ansiedad</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-300 mr-3"></i>
+                                    <span data-translate="pandora.benefits.sleep">Mejor calidad de sueño</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-300 mr-3"></i>
+                                    <span data-translate="pandora.benefits.clarity">Claridad mental aumentada</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-300 mr-3"></i>
+                                    <span data-translate="pandora.benefits.mystical">Experiencias místicas y espirituales</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-300 mr-3"></i>
+                                    <span data-translate="pandora.benefits.creativity">Creatividad y enfoque mejorados</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-300 mr-3"></i>
+                                    <span data-translate="pandora.benefits.healing">Sanación emocional profunda</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre-mi" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="beatriz-photo.jpg" 
+                         alt="Beatriz - Terapeuta Holística / Holistic Therapist" 
+                         class="rounded-3xl shadow-2xl object-cover w-full h-[500px]">
+                </div>
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-6" data-translate="about.title">Sobre Mí</h2>
+                    <p class="text-lg text-gray-700 mb-6" data-translate="about.p1">
+                        Hola, soy Beatriz. Mi pasión es ayudar a las personas a reconectar con su bienestar interior y encontrar balance en sus vidas a través de terapias personalizadas.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-6" data-translate="about.p2">
+                        Cada sesión es única porque cada persona es única. Me adapto a tu energía, emociones e intenciones para crear una experiencia transformadora que realmente funcione para ti. Ya sea en tu hogar o en el lugar que elijas, llevo mi práctica directamente a ti.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-certificate text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1" data-translate="about.cert.title">Certificada Profesionalmente</h4>
+                                <p class="text-gray-600" data-translate="about.cert.desc">Con formación continua en terapias holísticas</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-users text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1" data-translate="about.clients.title">500+ Clientes Satisfechos</h4>
+                                <p class="text-gray-600" data-translate="about.clients.desc">Transformando vidas día a día</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-heart text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1" data-translate="about.personalized.title">Enfoque Personalizado</h4>
+                                <p class="text-gray-600" data-translate="about.personalized.desc">Cada sesión diseñada especialmente para ti</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/14805497079" class="btn-primary text-white px-8 py-4 rounded-full font-bold inline-block" data-translate="about.cta">
+                        Conversemos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonios" class="py-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4" data-translate="testimonials.title">Lo Que Dicen Nuestros Clientes</h2>
+                <p class="text-xl text-purple-100" data-translate="testimonials.subtitle">
+                    Experiencias reales de transformación
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card rounded-2xl p-8 shadow-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold mr-3">
+                            M
+                        </div>
+                        <div>
+                            <h4 class="font-bold">María González</h4>
+                            <div class="text-yellow-400">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic" data-translate="testimonials.maria">
+                        "Una experiencia transformadora. Beatriz tiene un don especial para conectar y ayudarte a encontrar tu paz interior. ¡Totalmente recomendada!"
+                    </p>
+                </div>
+
+                <div class="testimonial-card rounded-2xl p-8 shadow-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold mr-3">
+                            J
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Juan Martínez</h4>
+                            <div class="text-yellow-400">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic" data-translate="testimonials.juan">
+                        "Después de meses de estrés, finalmente encontré alivio. Las sesiones son personalizadas y efectivas. ¡Gracias por todo!"
+                    </p>
+                </div>
+
+                <div class="testimonial-card rounded-2xl p-8 shadow-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold mr-3">
+                            S
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Sofia Rodríguez</h4>
+                            <div class="text-yellow-400">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic" data-translate="testimonials.sofia">
+                        "La mejor inversión en mi bienestar. Cada sesión es una experiencia única y sanadora. 100% recomendado."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4" data-translate="faq.title">Preguntas Frecuentes</h2>
+                <p class="text-xl text-gray-600" data-translate="faq.subtitle">Todo lo que necesitas saber</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-purple-50 rounded-2xl p-6">
+                    <h3 class="font-bold text-xl mb-3 flex items-center">
+                        <i class="fas fa-question-circle text-purple-600 mr-3"></i>
+                        <span data-translate="faq.q1">¿Dónde se realizan las sesiones?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-9" data-translate="faq.a1">
+                        Las sesiones se realizan en el lugar que tú elijas: tu hogar, oficina, o cualquier espacio donde te sientas cómodo/a. Nosotros vamos a ti.
+                    </p>
+                </div>
+
+                <div class="bg-purple-50 rounded-2xl p-6">
+                    <h3 class="font-bold text-xl mb-3 flex items-center">
+                        <i class="fas fa-question-circle text-purple-600 mr-3"></i>
+                        <span data-translate="faq.q2">¿Cuánto dura una sesión?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-9" data-translate="faq.a2">
+                        Las sesiones tienen una duración de 60 a 90 minutos, dependiendo del tipo de terapia y tus necesidades específicas.
+                    </p>
+                </div>
+
+                <div class="bg-purple-50 rounded-2xl p-6">
+                    <h3 class="font-bold text-xl mb-3 flex items-center">
+                        <i class="fas fa-question-circle text-purple-600 mr-3"></i>
+                        <span data-translate="faq.q3">¿Cómo agendo una cita?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-9" data-translate="faq.a3">
+                        Puedes agendar tu cita fácilmente a través de WhatsApp haciendo clic en el botón flotante o contactándonos directamente al +1 (480) 549-7079.
+                    </p>
+                </div>
+
+                <div class="bg-purple-50 rounded-2xl p-6">
+                    <h3 class="font-bold text-xl mb-3 flex items-center">
+                        <i class="fas fa-question-circle text-purple-600 mr-3"></i>
+                        <span data-translate="faq.q4">¿Las sesiones son personalizadas?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-9" data-translate="faq.a4">
+                        ¡Absolutamente! Cada sesión se adapta a tu energía, emociones e intenciones. No hay dos sesiones iguales.
+                    </p>
+                </div>
+
+                <div class="bg-purple-50 rounded-2xl p-6">
+                    <h3 class="font-bold text-xl mb-3 flex items-center">
+                        <i class="fas fa-question-circle text-purple-600 mr-3"></i>
+                        <span data-translate="faq.q5">¿Qué debo preparar para mi primera sesión?</span>
+                    </h3>
+                    <p class="text-gray-700 ml-9" data-translate="faq.a5">
+                        Solo necesitas un espacio tranquilo y cómodo, ropa confortable y una mente abierta. Nosotros llevamos todo lo necesario para la sesión.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4" data-translate="contact.title">¿Listo para Transformarte?</h2>
+                <p class="text-xl text-purple-100" data-translate="contact.subtitle">
+                    Agenda tu primera sesión hoy
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <!-- Contact Info -->
+                <div class="text-white">
+                    <h3 class="text-2xl font-bold mb-8" data-translate="contact.info.title">Información de Contacto</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1" data-translate="contact.info.phone">Teléfono</h4>
+                                <a href="tel:+14805497079" class="hover:underline">+1 (480) 549-7079</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1" data-translate="contact.info.email">Email</h4>
+                                <a href="mailto:info@inner-trip.com" class="hover:underline">info@inner-trip.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1" data-translate="contact.info.location">Ubicación</h4>
+                                <p data-translate="contact.info.city">Phoenix, AZ</p>
+                                <p class="text-sm text-purple-100" data-translate="contact.info.service">Servicio a domicilio en toda el área</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fab fa-whatsapp text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1" data-translate="contact.info.whatsapp">WhatsApp</h4>
+                                <a href="https://wa.me/14805497079" class="hover:underline" data-translate="contact.info.whatsapp.link">Click aquí para chatear</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <h4 class="font-semibold mb-4" data-translate="contact.info.follow">Síguenos</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white rounded-3xl p-8 shadow-2xl">
+                    <h3 class="text-2xl font-bold gradient-text mb-6" data-translate="contact.form.title">Envíanos un Mensaje</h3>
+                    <form id="contactForm" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2" data-translate="contact.form.name">Nombre Completo</label>
+                            <input type="text" 
+                                   name="name"
+                                   required
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2" data-translate="contact.form.email">Email</label>
+                            <input type="email" 
+                                   name="email"
+                                   required
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2" data-translate="contact.form.phone">Teléfono</label>
+                            <input type="tel" 
+                                   name="phone"
+                                   required
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2" data-translate="contact.form.service">Servicio de Interés</label>
+                            <select name="service"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition">
+                                <option data-translate="contact.form.service.relaxation">Terapia de Relajación</option>
+                                <option data-translate="contact.form.service.clarity">Claridad Mental</option>
+                                <option data-translate="contact.form.service.healing">Sanación Emocional</option>
+                                <option data-translate="contact.form.service.general">Consulta General</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2" data-translate="contact.form.message">Mensaje</label>
+                            <textarea name="message" 
+                                      rows="4"
+                                      required
+                                      class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition"></textarea>
+                        </div>
+                        <button type="submit" 
+                                class="w-full btn-primary text-white px-6 py-4 rounded-full font-bold text-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            <span data-translate="contact.form.submit">Enviar Mensaje</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold gradient-text mb-4" data-translate="footer.brand">Inner Trip</h3>
+                    <p class="text-gray-400" data-translate="footer.tagline">
+                        Transformando vidas a través del bienestar holístico
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4" data-translate="footer.quick">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-white transition" data-translate="footer.home">Inicio</a></li>
+                        <li><a href="#servicios" class="text-gray-400 hover:text-white transition" data-translate="footer.services">Servicios</a></li>
+                        <li><a href="#sobre-mi" class="text-gray-400 hover:text-white transition" data-translate="footer.about">Sobre Mí</a></li>
+                        <li><a href="#contacto" class="text-gray-400 hover:text-white transition" data-translate="footer.contact">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4" data-translate="footer.services.title">Servicios</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400" data-translate="footer.services.relaxation">Terapia de Relajación</li>
+                        <li class="text-gray-400" data-translate="footer.services.clarity">Claridad Mental</li>
+                        <li class="text-gray-400" data-translate="footer.services.healing">Sanación Emocional</li>
+                        <li class="text-gray-400" data-translate="footer.services.custom">Sesiones Personalizadas</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4" data-translate="footer.contact.title">Contacto</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400" data-translate="footer.contact.city">Phoenix, AZ</li>
+                        <li><a href="tel:+14805497079" class="text-gray-400 hover:text-white transition">+1 (480) 549-7079</a></li>
+                        <li><a href="mailto:info@inner-trip.com" class="text-gray-400 hover:text-white transition">info@inner-trip.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p data-translate="footer.copyright">&copy; 2025 Inner Trip. Todos los derechos reservados.</p>
+                <p class="mt-2 text-sm" data-translate="footer.design">Diseñado con ❤️ para tu bienestar</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Translation dictionary
+        const translations = {
+            es: {
+                // Navigation
+                'nav.home': 'Inicio',
+                'nav.services': 'Servicios',
+                'nav.pandora': 'PandoraStar',
+                'nav.about': 'Sobre Mí',
+                'nav.testimonials': 'Testimonios',
+                'nav.contact': 'Contacto',
+                'nav.cta': 'Agendar Sesión',
+                
+                // Hero
+                'hero.title': 'Transforma tu Bienestar Interior',
+                'hero.subtitle': 'Sesiones personalizadas de terapia holística que se adaptan a tu energía, emociones e intenciones. Encuentra claridad, liberación y conexión profunda.',
+                'hero.cta1': 'Agenda tu Sesión',
+                'hero.cta2': 'Conocer Más',
+                'hero.stats.sessions': 'Sesiones',
+                'hero.stats.satisfaction': 'Satisfacción',
+                'hero.stats.rating': 'Rating',
+                
+                // Features
+                'features.home.title': 'A Domicilio',
+                'features.home.desc': 'Vamos donde tú elijas',
+                'features.flexible.title': 'Horarios Flexibles',
+                'features.flexible.desc': 'Adaptados a tu agenda',
+                'features.personalized.title': '100% Personalizado',
+                'features.personalized.desc': 'Cada sesión es única',
+                'features.love.title': 'Con Amor',
+                'features.love.desc': 'Cuidado profesional',
+                
+                // Services
+                'services.title': 'Nuestros Servicios',
+                'services.subtitle': 'Sesiones diseñadas para tu bienestar integral',
+                'services.relaxation.title': 'Terapia de Relajación',
+                'services.relaxation.desc': 'Técnicas especializadas para liberar tensiones y encontrar paz interior. Perfecto para el estrés diario.',
+                'services.relaxation.duration': 'Duración: 60-90 min',
+                'services.relaxation.location': 'A domicilio',
+                'services.relaxation.custom': 'Personalizada',
+                'services.clarity.title': 'Claridad Mental',
+                'services.clarity.desc': 'Encuentra tu camino y toma decisiones con confianza. Sesiones enfocadas en tu crecimiento personal.',
+                'services.clarity.duration': 'Duración: 75-90 min',
+                'services.clarity.focus': 'Enfoque personalizado',
+                'services.clarity.techniques': 'Técnicas probadas',
+                'services.healing.title': 'Sanación Emocional',
+                'services.healing.desc': 'Libera bloqueos emocionales y reconecta con tu esencia. Un espacio seguro para tu transformación.',
+                'services.healing.duration': 'Duración: 90 min',
+                'services.healing.space': 'Espacio seguro',
+                'services.healing.confidential': 'Confidencial',
+                'services.cta': 'Agendar Ahora',
+                
+                // PandoraStar
+                'pandora.exclusive': '🌟 TECNOLOGÍA EXCLUSIVA EN PHOENIX',
+                'pandora.title': 'Experiencias PandoraStar',
+                'pandora.subtitle': 'Meditación profunda con tecnología de luz científicamente diseñada',
+                'pandora.unique': 'La única terapeuta certificada con PandoraStar en todo Phoenix, Arizona',
+                'pandora.thirdeye.title': 'Activación del Tercer Ojo',
+                'pandora.thirdeye.desc': 'Despierta tu intuición y claridad. Estimula tu glándula pineal para experiencias de consciencia expandida.',
+                'pandora.thirdeye.duration': '19-30 minutos de experiencia',
+                'pandora.thirdeye.freq': 'Frecuencias 1.45Hz, 7.83Hz, 33Hz',
+                'pandora.thirdeye.benefit': 'Visiones profundas y revelaciones',
+                'pandora.braindetox.title': 'Detox Cerebral',
+                'pandora.braindetox.desc': 'Limpieza neural profunda y rejuvenecimiento. Prevención de deterioro cognitivo y Alzheimer.',
+                'pandora.braindetox.duration': '30-40 minutos de limpieza',
+                'pandora.braindetox.freq': 'Frecuencias 40Hz Gamma, 2.5Hz',
+                'pandora.braindetox.benefit': 'Anti-edad y claridad mental',
+                'pandora.astral.title': 'Proyección Astral',
+                'pandora.astral.desc': 'Experiencia fuera del cuerpo. Audio guiado profesional con 92% de éxito comprobado.',
+                'pandora.astral.duration': '3 horas de práctica profunda',
+                'pandora.astral.success': '92% tasa de éxito en talleres',
+                'pandora.astral.audio': 'Con audio guiado por experto',
+                'pandora.tesla.title': 'Estado Tesla',
+                'pandora.tesla.desc': 'Activa tu genio interior. Flow state y balance mental basado en la ciencia de Tesla.',
+                'pandora.tesla.duration': '30 minutos de genialidad',
+                'pandora.tesla.freq': 'Frecuencias 3, 6 y 9 de Tesla',
+                'pandora.tesla.benefit': 'Balance y claridad extrema',
+                'pandora.bliss.title': 'Experiencia Bliss',
+                'pandora.bliss.desc': 'Viaje emocional profundo. Los 9 tonos Solfeggio para sanación y bienestar total.',
+                'pandora.bliss.duration': '45 minutos de sanación',
+                'pandora.bliss.freq': '9 frecuencias Solfeggio',
+                'pandora.bliss.benefit': 'Liberación emocional profunda',
+                'pandora.wealth.title': 'Manifestación de Abundancia',
+                'pandora.wealth.desc': 'Atrae prosperidad y éxito. Hipnosis guiada para mentalidad de abundancia.',
+                'pandora.wealth.duration': '26 minutos transformadores',
+                'pandora.wealth.audio': 'Con audio de hipnosis guiada',
+                'pandora.wealth.benefit': 'Desbloquea tu potencial',
+                'pandora.cta': 'Reservar Ahora',
+                'pandora.more.title': 'Más Experiencias Transformadoras',
+                'pandora.more.insomnia': 'Insomnio',
+                'pandora.more.insomnia.desc': 'Calidad de sueño profundo',
+                'pandora.more.memory': 'Memoria+',
+                'pandora.more.memory.desc': 'Potencia tu memoria',
+                'pandora.more.love': 'I Love U',
+                'pandora.more.love.desc': 'Sesión para parejas',
+                'pandora.more.focus': 'Focus',
+                'pandora.more.focus.desc': 'Concentración extrema',
+                'pandora.more.happiness': 'Felicidad',
+                'pandora.more.happiness.desc': 'Anti-depresión natural',
+                'pandora.more.deep': 'Deep 3H',
+                'pandora.more.deep.desc': 'Inmersión total',
+                'pandora.more.tibet': 'Tibet',
+                'pandora.more.tibet.desc': 'Meditación monástica',
+                'pandora.more.psychic': 'Psychic',
+                'pandora.more.psychic.desc': 'Intuición elevada',
+                'pandora.more.cta': '📱 Ver Todos los Programas',
+                'pandora.what.title': '¿Qué es PandoraStar?',
+                'pandora.what.desc': 'PandoraStar es una máquina de meditación profunda con luz LED que usa frecuencias científicamente probadas para inducir estados alterados de consciencia. Es como una DMT natural sin sustancias.',
+                'pandora.what.safe.title': '100% Seguro y Natural',
+                'pandora.what.safe.desc': 'Sin drogas, sin riesgos, solo luz y frecuencias',
+                'pandora.what.science.title': 'Respaldado por Ciencia',
+                'pandora.what.science.desc': 'Basado en investigación de ondas cerebrales y neurociencia',
+                'pandora.what.results.title': 'Resultados Inmediatos',
+                'pandora.what.results.desc': 'Experiencias profundas desde la primera sesión',
+                'pandora.what.unique': '⚡ SOY LA ÚNICA TERAPEUTA CERTIFICADA CON PANDORASTAR EN TODO PHOENIX ⚡',
+                'pandora.benefits.title': 'Beneficios Comprobados',
+                'pandora.benefits.stress': 'Reducción de estrés y ansiedad',
+                'pandora.benefits.sleep': 'Mejor calidad de sueño',
+                'pandora.benefits.clarity': 'Claridad mental aumentada',
+                'pandora.benefits.mystical': 'Experiencias místicas y espirituales',
+                'pandora.benefits.creativity': 'Creatividad y enfoque mejorados',
+                'pandora.benefits.healing': 'Sanación emocional profunda',
+                
+                // About
+                'about.title': 'Sobre Mí',
+                'about.p1': 'Hola, soy Beatriz. Mi pasión es ayudar a las personas a reconectar con su bienestar interior y encontrar balance en sus vidas a través de terapias personalizadas.',
+                'about.p2': 'Cada sesión es única porque cada persona es única. Me adapto a tu energía, emociones e intenciones para crear una experiencia transformadora que realmente funcione para ti. Ya sea en tu hogar o en el lugar que elijas, llevo mi práctica directamente a ti.',
+                'about.cert.title': 'Certificada Profesionalmente',
+                'about.cert.desc': 'Con formación continua en terapias holísticas',
+                'about.clients.title': '500+ Clientes Satisfechos',
+                'about.clients.desc': 'Transformando vidas día a día',
+                'about.personalized.title': 'Enfoque Personalizado',
+                'about.personalized.desc': 'Cada sesión diseñada especialmente para ti',
+                'about.cta': 'Conversemos',
+                
+                // Testimonials
+                'testimonials.title': 'Lo Que Dicen Nuestros Clientes',
+                'testimonials.subtitle': 'Experiencias reales de transformación',
+                'testimonials.maria': '"Una experiencia transformadora. Beatriz tiene un don especial para conectar y ayudarte a encontrar tu paz interior. ¡Totalmente recomendada!"',
+                'testimonials.juan': '"Después de meses de estrés, finalmente encontré alivio. Las sesiones son personalizadas y efectivas. ¡Gracias por todo!"',
+                'testimonials.sofia': '"La mejor inversión en mi bienestar. Cada sesión es una experiencia única y sanadora. 100% recomendado."',
+                
+                // FAQ
+                'faq.title': 'Preguntas Frecuentes',
+                'faq.subtitle': 'Todo lo que necesitas saber',
+                'faq.q1': '¿Dónde se realizan las sesiones?',
+                'faq.a1': 'Las sesiones se realizan en el lugar que tú elijas: tu hogar, oficina, o cualquier espacio donde te sientas cómodo/a. Nosotros vamos a ti.',
+                'faq.q2': '¿Cuánto dura una sesión?',
+                'faq.a2': 'Las sesiones tienen una duración de 60 a 90 minutos, dependiendo del tipo de terapia y tus necesidades específicas.',
+                'faq.q3': '¿Cómo agendo una cita?',
+                'faq.a3': 'Puedes agendar tu cita fácilmente a través de WhatsApp haciendo clic en el botón flotante o contactándonos directamente al +1 (480) 549-7079.',
+                'faq.q4': '¿Las sesiones son personalizadas?',
+                'faq.a4': '¡Absolutamente! Cada sesión se adapta a tu energía, emociones e intenciones. No hay dos sesiones iguales.',
+                'faq.q5': '¿Qué debo preparar para mi primera sesión?',
+                'faq.a5': 'Solo necesitas un espacio tranquilo y cómodo, ropa confortable y una mente abierta. Nosotros llevamos todo lo necesario para la sesión.',
+                
+                // Contact
+                'contact.title': '¿Listo para Transformarte?',
+                'contact.subtitle': 'Agenda tu primera sesión hoy',
+                'contact.info.title': 'Información de Contacto',
+                'contact.info.phone': 'Teléfono',
+                'contact.info.email': 'Email',
+                'contact.info.location': 'Ubicación',
+                'contact.info.city': 'Phoenix, AZ',
+                'contact.info.service': 'Servicio a domicilio en toda el área',
+                'contact.info.whatsapp': 'WhatsApp',
+                'contact.info.whatsapp.link': 'Click aquí para chatear',
+                'contact.info.follow': 'Síguenos',
+                'contact.form.title': 'Envíanos un Mensaje',
+                'contact.form.name': 'Nombre Completo',
+                'contact.form.email': 'Email',
+                'contact.form.phone': 'Teléfono',
+                'contact.form.service': 'Servicio de Interés',
+                'contact.form.service.relaxation': 'Terapia de Relajación',
+                'contact.form.service.clarity': 'Claridad Mental',
+                'contact.form.service.healing': 'Sanación Emocional',
+                'contact.form.service.general': 'Consulta General',
+                'contact.form.message': 'Mensaje',
+                'contact.form.submit': 'Enviar Mensaje',
+                
+                // Footer
+                'footer.brand': 'Inner Trip',
+                'footer.tagline': 'Transformando vidas a través del bienestar holístico',
+                'footer.quick': 'Enlaces Rápidos',
+                'footer.home': 'Inicio',
+                'footer.services': 'Servicios',
+                'footer.about': 'Sobre Mí',
+                'footer.contact': 'Contacto',
+                'footer.services.title': 'Servicios',
+                'footer.services.relaxation': 'Terapia de Relajación',
+                'footer.services.clarity': 'Claridad Mental',
+                'footer.services.healing': 'Sanación Emocional',
+                'footer.services.custom': 'Sesiones Personalizadas',
+                'footer.contact.title': 'Contacto',
+                'footer.contact.city': 'Phoenix, AZ',
+                'footer.copyright': '© 2025 Inner Trip. Todos los derechos reservados.',
+                'footer.design': 'Diseñado con ❤️ para tu bienestar',
+                
+                // Brand
+                'brand': 'Inner Trip'
+            },
+            en: {
+                // Navigation
+                'nav.home': 'Home',
+                'nav.services': 'Services',
+                'nav.pandora': 'PandoraStar',
+                'nav.about': 'About Me',
+                'nav.testimonials': 'Testimonials',
+                'nav.contact': 'Contact',
+                'nav.cta': 'Book Session',
+                
+                // Hero
+                'hero.title': 'Transform Your Inner Wellness',
+                'hero.subtitle': 'Personalized holistic therapy sessions adapted to your energy, emotions, and intentions. Find clarity, release, and deep connection.',
+                'hero.cta1': 'Book Your Session',
+                'hero.cta2': 'Learn More',
+                'hero.stats.sessions': 'Sessions',
+                'hero.stats.satisfaction': 'Satisfaction',
+                'hero.stats.rating': 'Rating',
+                
+                // Features
+                'features.home.title': 'Home Service',
+                'features.home.desc': 'We come to you',
+                'features.flexible.title': 'Flexible Hours',
+                'features.flexible.desc': 'Adapted to your schedule',
+                'features.personalized.title': '100% Personalized',
+                'features.personalized.desc': 'Each session is unique',
+                'features.love.title': 'With Love',
+                'features.love.desc': 'Professional care',
+                
+                // Services
+                'services.title': 'Our Services',
+                'services.subtitle': 'Sessions designed for your integral wellness',
+                'services.relaxation.title': 'Relaxation Therapy',
+                'services.relaxation.desc': 'Specialized techniques to release tension and find inner peace. Perfect for daily stress.',
+                'services.relaxation.duration': 'Duration: 60-90 min',
+                'services.relaxation.location': 'Home service',
+                'services.relaxation.custom': 'Personalized',
+                'services.clarity.title': 'Mental Clarity',
+                'services.clarity.desc': 'Find your path and make decisions with confidence. Sessions focused on personal growth.',
+                'services.clarity.duration': 'Duration: 75-90 min',
+                'services.clarity.focus': 'Personalized approach',
+                'services.clarity.techniques': 'Proven techniques',
+                'services.healing.title': 'Emotional Healing',
+                'services.healing.desc': 'Release emotional blocks and reconnect with your essence. A safe space for your transformation.',
+                'services.healing.duration': 'Duration: 90 min',
+                'services.healing.space': 'Safe space',
+                'services.healing.confidential': 'Confidential',
+                'services.cta': 'Book Now',
+                
+                // PandoraStar
+                'pandora.exclusive': '🌟 EXCLUSIVE TECHNOLOGY IN PHOENIX',
+                'pandora.title': 'PandoraStar Experiences',
+                'pandora.subtitle': 'Deep meditation with scientifically designed light technology',
+                'pandora.unique': 'The only certified PandoraStar therapist in all of Phoenix, Arizona',
+                'pandora.thirdeye.title': 'Third Eye Activation',
+                'pandora.thirdeye.desc': 'Awaken your intuition and clarity. Stimulate your pineal gland for expanded consciousness experiences.',
+                'pandora.thirdeye.duration': '19-30 minute experience',
+                'pandora.thirdeye.freq': 'Frequencies 1.45Hz, 7.83Hz, 33Hz',
+                'pandora.thirdeye.benefit': 'Deep visions and revelations',
+                'pandora.braindetox.title': 'Brain Detox',
+                'pandora.braindetox.desc': 'Deep neural cleansing and rejuvenation. Prevention of cognitive decline and Alzheimer\'s.',
+                'pandora.braindetox.duration': '30-40 minute cleansing',
+                'pandora.braindetox.freq': 'Frequencies 40Hz Gamma, 2.5Hz',
+                'pandora.braindetox.benefit': 'Anti-aging and mental clarity',
+                'pandora.astral.title': 'Astral Projection',
+                'pandora.astral.desc': 'Out-of-body experience. Professional guided audio with 92% proven success rate.',
+                'pandora.astral.duration': '3 hours deep practice',
+                'pandora.astral.success': '92% success rate in workshops',
+                'pandora.astral.audio': 'With expert guided audio',
+                'pandora.tesla.title': 'Tesla State',
+                'pandora.tesla.desc': 'Activate your inner genius. Flow state and mental balance based on Tesla\'s science.',
+                'pandora.tesla.duration': '30 minutes of genius',
+                'pandora.tesla.freq': 'Tesla frequencies 3, 6, and 9',
+                'pandora.tesla.benefit': 'Balance and extreme clarity',
+                'pandora.bliss.title': 'Bliss Experience',
+                'pandora.bliss.desc': 'Deep emotional journey. The 9 Solfeggio tones for healing and total wellness.',
+                'pandora.bliss.duration': '45 minutes of healing',
+                'pandora.bliss.freq': '9 Solfeggio frequencies',
+                'pandora.bliss.benefit': 'Deep emotional release',
+                'pandora.wealth.title': 'Wealth Manifestation',
+                'pandora.wealth.desc': 'Attract prosperity and success. Guided hypnosis for abundance mindset.',
+                'pandora.wealth.duration': '26 transformative minutes',
+                'pandora.wealth.audio': 'With guided hypnosis audio',
+                'pandora.wealth.benefit': 'Unlock your potential',
+                'pandora.cta': 'Book Now',
+                'pandora.more.title': 'More Transformative Experiences',
+                'pandora.more.insomnia': 'Insomnia',
+                'pandora.more.insomnia.desc': 'Deep sleep quality',
+                'pandora.more.memory': 'Memory+',
+                'pandora.more.memory.desc': 'Boost your memory',
+                'pandora.more.love': 'I Love U',
+                'pandora.more.love.desc': 'Couples session',
+                'pandora.more.focus': 'Focus',
+                'pandora.more.focus.desc': 'Extreme concentration',
+                'pandora.more.happiness': 'Happiness',
+                'pandora.more.happiness.desc': 'Natural anti-depression',
+                'pandora.more.deep': 'Deep 3H',
+                'pandora.more.deep.desc': 'Total immersion',
+                'pandora.more.tibet': 'Tibet',
+                'pandora.more.tibet.desc': 'Monastic meditation',
+                'pandora.more.psychic': 'Psychic',
+                'pandora.more.psychic.desc': 'Elevated intuition',
+                'pandora.more.cta': '📱 See All Programs',
+                'pandora.what.title': 'What is PandoraStar?',
+                'pandora.what.desc': 'PandoraStar is a deep meditation machine with LED light that uses scientifically proven frequencies to induce altered states of consciousness. It\'s like natural DMT without substances.',
+                'pandora.what.safe.title': '100% Safe and Natural',
+                'pandora.what.safe.desc': 'No drugs, no risks, just light and frequencies',
+                'pandora.what.science.title': 'Science-Backed',
+                'pandora.what.science.desc': 'Based on brain wave research and neuroscience',
+                'pandora.what.results.title': 'Immediate Results',
+                'pandora.what.results.desc': 'Deep experiences from the first session',
+                'pandora.what.unique': '⚡ I AM THE ONLY CERTIFIED PANDORASTAR THERAPIST IN ALL OF PHOENIX ⚡',
+                'pandora.benefits.title': 'Proven Benefits',
+                'pandora.benefits.stress': 'Stress and anxiety reduction',
+                'pandora.benefits.sleep': 'Better sleep quality',
+                'pandora.benefits.clarity': 'Increased mental clarity',
+                'pandora.benefits.mystical': 'Mystical and spiritual experiences',
+                'pandora.benefits.creativity': 'Improved creativity and focus',
+                'pandora.benefits.healing': 'Deep emotional healing',
+                
+                // About
+                'about.title': 'About Me',
+                'about.p1': 'Hello, I\'m Beatriz. My passion is helping people reconnect with their inner wellness and find balance in their lives through personalized therapies.',
+                'about.p2': 'Each session is unique because each person is unique. I adapt to your energy, emotions, and intentions to create a transformative experience that truly works for you. Whether at your home or the place you choose, I bring my practice directly to you.',
+                'about.cert.title': 'Professionally Certified',
+                'about.cert.desc': 'With continuous training in holistic therapies',
+                'about.clients.title': '500+ Satisfied Clients',
+                'about.clients.desc': 'Transforming lives day by day',
+                'about.personalized.title': 'Personalized Approach',
+                'about.personalized.desc': 'Each session designed especially for you',
+                'about.cta': 'Let\'s Talk',
+                
+                // Testimonials
+                'testimonials.title': 'What Our Clients Say',
+                'testimonials.subtitle': 'Real transformation experiences',
+                'testimonials.maria': '"A transformative experience. Beatriz has a special gift for connecting and helping you find your inner peace. Highly recommended!"',
+                'testimonials.juan': '"After months of stress, I finally found relief. The sessions are personalized and effective. Thank you for everything!"',
+                'testimonials.sofia': '"The best investment in my wellness. Each session is a unique and healing experience. 100% recommended."',
+                
+                // FAQ
+                'faq.title': 'Frequently Asked Questions',
+                'faq.subtitle': 'Everything you need to know',
+                'faq.q1': 'Where are the sessions held?',
+                'faq.a1': 'Sessions are held wherever you choose: your home, office, or any space where you feel comfortable. We come to you.',
+                'faq.q2': 'How long is a session?',
+                'faq.a2': 'Sessions last 60 to 90 minutes, depending on the type of therapy and your specific needs.',
+                'faq.q3': 'How do I book an appointment?',
+                'faq.a3': 'You can easily book your appointment through WhatsApp by clicking the floating button or contacting us directly at +1 (480) 549-7079.',
+                'faq.q4': 'Are the sessions personalized?',
+                'faq.a4': 'Absolutely! Each session adapts to your energy, emotions, and intentions. No two sessions are alike.',
+                'faq.q5': 'What should I prepare for my first session?',
+                'faq.a5': 'You just need a quiet and comfortable space, comfortable clothing, and an open mind. We bring everything needed for the session.',
+                
+                // Contact
+                'contact.title': 'Ready to Transform?',
+                'contact.subtitle': 'Book your first session today',
+                'contact.info.title': 'Contact Information',
+                'contact.info.phone': 'Phone',
+                'contact.info.email': 'Email',
+                'contact.info.location': 'Location',
+                'contact.info.city': 'Phoenix, AZ',
+                'contact.info.service': 'Home service throughout the area',
+                'contact.info.whatsapp': 'WhatsApp',
+                'contact.info.whatsapp.link': 'Click here to chat',
+                'contact.info.follow': 'Follow Us',
+                'contact.form.title': 'Send us a Message',
+                'contact.form.name': 'Full Name',
+                'contact.form.email': 'Email',
+                'contact.form.phone': 'Phone',
+                'contact.form.service': 'Service of Interest',
+                'contact.form.service.relaxation': 'Relaxation Therapy',
+                'contact.form.service.clarity': 'Mental Clarity',
+                'contact.form.service.healing': 'Emotional Healing',
+                'contact.form.service.general': 'General Consultation',
+                'contact.form.message': 'Message',
+                'contact.form.submit': 'Send Message',
+                
+                // Footer
+                'footer.brand': 'Inner Trip',
+                'footer.tagline': 'Transforming lives through holistic wellness',
+                'footer.quick': 'Quick Links',
+                'footer.home': 'Home',
+                'footer.services': 'Services',
+                'footer.about': 'About Me',
+                'footer.contact': 'Contact',
+                'footer.services.title': 'Services',
+                'footer.services.relaxation': 'Relaxation Therapy',
+                'footer.services.clarity': 'Mental Clarity',
+                'footer.services.healing': 'Emotional Healing',
+                'footer.services.custom': 'Personalized Sessions',
+                'footer.contact.title': 'Contact',
+                'footer.contact.city': 'Phoenix, AZ',
+                'footer.copyright': '© 2025 Inner Trip. All rights reserved.',
+                'footer.design': 'Designed with ❤️ for your wellness',
+                
+                // Brand
+                'brand': 'Inner Trip'
+            }
+        };
+
+        let currentLang = 'es';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            document.getElementById('lang-text').textContent = currentLang === 'es' ? 'EN' : 'ES';
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[currentLang][key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA' || element.tagName === 'SELECT') {
+                        if (element.placeholder) {
+                            element.placeholder = translations[currentLang][key];
+                        }
+                    } else if (element.tagName === 'OPTION') {
+                        element.textContent = translations[currentLang][key];
+                    } else {
+                        element.textContent = translations[currentLang][key];
+                    }
+                }
+            });
+
+            // Update select options specifically
+            document.querySelectorAll('select option').forEach(option => {
+                const key = option.getAttribute('data-translate');
+                if (key && translations[currentLang][key]) {
+                    option.textContent = translations[currentLang][key];
+                }
+            });
+
+            // Update form placeholders
+            document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (key && translations[currentLang][key]) {
+                    element.placeholder = translations[currentLang][key];
+                }
+            });
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Create WhatsApp message based on current language
+            const message = currentLang === 'es' ? 
+                `Nuevo mensaje de contacto:
+Nombre: ${data.name}
+Email: ${data.email}
+Teléfono: ${data.phone}
+Servicio: ${data.service}
+Mensaje: ${data.message}` :
+                `New contact message:
+Name: ${data.name}
+Email: ${data.email}
+Phone: ${data.phone}
+Service: ${data.service}
+Message: ${data.message}`;
+            
+            const whatsappUrl = `https://wa.me/14805497079?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Show success message
+            alert(currentLang === 'es' ? 
+                '¡Gracias! Te redirigiremos a WhatsApp para completar tu mensaje.' : 
+                'Thank you! We will redirect you to WhatsApp to complete your message.');
+            this.reset();
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.6s ease-out';
+            observer.observe(section);
+        });
+
+        // Initialize language
+        toggleLanguage();
+    </script>
+</body>
+</html>
